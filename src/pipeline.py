@@ -8,6 +8,7 @@ Usage:
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -86,6 +87,9 @@ def main() -> None:
     ap.add_argument("--job", required=True, help="Path to a job spec .md file")
     ap.add_argument("--input", required=True, help="Folder containing .pdf/.docx CVs")
     args = ap.parse_args()
+
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        sys.exit("ERROR: ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key.")
 
     spec_path = Path(args.job)
     input_dir = Path(args.input)

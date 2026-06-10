@@ -3,4 +3,6 @@ __pycache__/
 *.pyc
 .env
 data/errors.log
+data/results.csv
+data/last_run.json
 .pytest_cache/
